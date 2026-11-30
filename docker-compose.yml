@@ -15,11 +15,23 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    mem_limit: 1.5g
+    cpus: 1.5
+    
 
   redis:
     image: redis:alpine
     container_name: redis
     restart: always
+    healthcheck:
+      test: ["CMD","redis-cli ping"]
+      interval: 7s
+      timeout: 10s
+      retries: 2
+      start_period: 5s
+    mem_limit: 1.5g
+    cpus: 1.5
+
   
   nextcloud:
     image: nextcloud:latest
@@ -38,6 +50,9 @@ services:
     depends_on:
       - database
       - redis
+    mem_limit: 1.5g
+    cpus: 1.5
+
 volumes:
   pgdata:
   nextcloud_data:
